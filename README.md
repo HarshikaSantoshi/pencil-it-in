@@ -4,7 +4,7 @@
 
 Day 10 of my 31-day December build challenge. I write it, Replit hosts it.
 
-**Try it:** https://YOUR-APP.replit.app
+**Try it:** https://pencil-it-in.replit.app
 
 ![Pencil It In demo](docs/demo.gif)
 
