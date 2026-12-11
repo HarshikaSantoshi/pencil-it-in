@@ -6,7 +6,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 
 const PALETTE_NAMES = { paper: "Paper", ink: "Text", soft: "Soft text", accent: "Accent", accent2: "Accent 2", line: "Lines", tint: "Fills" };
 const FONT_ROLES = { display: "Headings", body: "Body", bold: "Bold", hand: "Handwriting" };
-const MOTIF_NAMES = { "": "The theme's own", sprig: "Sprigs", stars: "Stars and moons", hearts: "Hearts", sun: "Retro suns", waves: "Waves", flowers: "Flowers", none: "None" };
+const MOTIF_NAMES = { "": "The theme's own", sprig: "Sprigs", eucalyptus: "Eucalyptus", flowers: "Flowers", stars: "Stars and moons", moon: "Moon phases", hearts: "Hearts", bow: "Bows", butterflies: "Butterflies", cherries: "Cherries", sun: "Retro suns", waves: "Waves", mountains: "Mountains", books: "Books", coffee: "Coffee", none: "None" };
 // Which page switch belongs to which block in "Pages and order".
 const BLOCK_TOGGLE = { intentions: "intentions", vision: "vision", yearAtGlance: "yearAtGlance", routines: "routines", questions: "questions", stickers: "stickers" };
 const MONTH_PARTS = ["monthly", "habits", "health", "spending", "weekly", "reflection", "questionsMonthly"];
