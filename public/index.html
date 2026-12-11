@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pencil It In: design your 2027 planner</title>
+  <meta name="description" content="Design a yearly planner that looks like you. Print it at home, use it on your iPad, or get it printed and bound.">
+  <meta property="og:title" content="Pencil It In: design your 2027 planner">
+  <meta property="og:description" content="Pick a look, describe your year, recolor anything. Download a print PDF, an iPad planner, or a print-ready book.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='5' y='3' width='22' height='26' rx='3' fill='%23FBF6EC' stroke='%2333261C' stroke-width='2'/><rect x='3' y='8' width='26' height='6' fill='%23D9A93F' opacity='.85' transform='rotate(-8 16 11)'/></svg>">
+  <link rel="preload" href="/ui/fell.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/ui/caslon.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#E9DCC3">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">Pencil It In</a>
+    <p class="scribble">Harshika’s day 10 of 31</p>
+  </header>
+
+  <main class="layout">
+    <section class="controls" aria-label="Design your planner">
+      <h1>Design your <span id="h-year">2027</span> planner.</h1>
+      <p class="lede">Start from a ready-made planner, describe your year, or match a picture you love. Add your own pages and stickers. Print it at home, put it on your iPad, or get it bound.</p>
+
+      <div class="start">
+        <div class="tabs" role="tablist" aria-label="Ways to start">
+          <button role="tab" aria-selected="true" aria-controls="t-ready" id="tab-ready">Ready-made</button>
+          <button role="tab" aria-selected="false" aria-controls="t-describe" id="tab-describe">Describe your year</button>
+          <button role="tab" aria-selected="false" aria-controls="t-questions" id="tab-questions">A few questions</button>
+          <button role="tab" aria-selected="false" aria-controls="t-inspo" id="tab-inspo">Match a picture</button>
+          <button role="tab" aria-selected="false" aria-controls="t-gallery" id="tab-gallery">Made by others</button>
+        </div>
+
+        <div role="tabpanel" id="t-ready" aria-labelledby="tab-ready">
+          <div class="covers" id="presets"></div>
+        </div>
+
+        <div role="tabpanel" id="t-describe" aria-labelledby="tab-describe" hidden>
+          <form id="describe" class="ask">
+            <label for="d-text">Tell it about your year: what you want to do, track and feel, and colors you love.</label>
+            <textarea id="d-text" rows="5" maxlength="1500" placeholder="I'm job hunting and want to read 20 books. I want to walk every day and save for a trip to Japan. I love sage green and handwriting fonts."></textarea>
+            <button class="go" type="submit">Design my planner</button>
+            <p class="status" role="status"></p>
+          </form>
+        </div>
+
+        <div role="tabpanel" id="t-questions" aria-labelledby="tab-questions" hidden>
+          <form id="questions" class="ask">
+            <fieldset>
+              <legend>What's this year about?</legend>
+              <div class="chips" data-name="focus">
+                <button type="button">Job hunt</button><button type="button">Career growth</button><button type="button">School</button><button type="button">Reading more</button><button type="button">Health and movement</button><button type="button">Saving money</button><button type="button">Making things</button><button type="button">Travel</button><button type="button">Rest</button><button type="button">Family and friends</button>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>How should it feel?</legend>
+              <div class="chips" data-name="feel" data-single>
+                <button type="button">Soft and calm</button><button type="button">Cute</button><button type="button">Clean and minimal</button><button type="button">Old library</button><button type="button">Bright and retro</button><button type="button">Moody, for iPad</button><button type="button">Festive</button>
+              </div>
+            </fieldset>
+            <label for="q-colors">Colors you love <span class="opt">(optional)</span></label>
+            <input id="q-colors" maxlength="120" placeholder="lilac and butter yellow">
+            <label for="q-track">Anything you want to track? <span class="opt">(optional)</span></label>
+            <input id="q-track" maxlength="200" placeholder="runs, plants I water, coffee spending">
+            <label for="q-name">Your name for the cover <span class="opt">(optional)</span></label>
+            <input id="q-name" maxlength="32" autocomplete="given-name">
+            <button class="go" type="submit">Design my planner</button>
+            <p class="status" role="status"></p>
+          </form>
+        </div>
+
+        <div role="tabpanel" id="t-inspo" aria-labelledby="tab-inspo" hidden>
+          <form id="inspo" class="ask">
+            <p class="hint">Upload a Pinterest pin, a moodboard or a photo you love. Your planner takes its colors, fonts and little drawings. Everything you wrote stays.</p>
+            <label class="drop" for="i-file">
+              <img id="i-preview" alt="" hidden>
+              <span id="i-label">Choose a picture</span>
+              <input type="file" id="i-file" accept="image/jpeg,image/png,image/webp">
+            </label>
+            <label class="check"><input type="checkbox" id="i-sticker"> Also add this picture to my stickers</label>
+            <button class="go" type="submit" disabled>Match my planner to it</button>
+            <p class="status" role="status"></p>
+          </form>
+        </div>
+
+        <div role="tabpanel" id="t-gallery" aria-labelledby="tab-gallery" hidden>
+          <div class="covers" id="gallery"><p class="empty">Loading planners people shared…</p></div>
+        </div>
+      </div>
+
+      <form id="remix" class="remix">
+        <label for="r-text">Change something in your words</label>
+        <div class="row">
+          <input id="r-text" maxlength="400" placeholder="make it autumn colors and add a plant watering tracker">
+          <button class="go small" type="submit">Change it</button>
+        </div>
+        <p class="status" role="status"></p>
+      </form>
+
+      <div class="editor">
+        <details open>
+          <summary>Look</summary>
+          <div class="swatches" id="themes" role="radiogroup" aria-label="Theme"></div>
+          <h3>Colors</h3>
+          <div class="palette" id="palette"></div>
+          <button type="button" class="link" id="reset-colors">Back to the theme's colors</button>
+          <label class="inline">Little drawings <select id="motif"></select></label>
+          <h3>Fonts</h3>
+          <div class="fonts" id="fonts"></div>
+        </details>
+
+        <details open>
+          <summary>Cover and words</summary>
+          <div class="grid2">
+            <label>Title <input data-f="title" maxlength="36"></label>
+            <label>Your name <input data-f="name" maxlength="32"></label>
+            <label>Year <select data-f="year" data-num></select></label>
+            <label>Weeks start on <select data-f="weekStart"><option value="mon">Monday</option><option value="sun">Sunday</option></select></label>
+          </div>
+          <label>Three words for your year</label>
+          <div class="grid3">
+            <input data-w="0" maxlength="16" aria-label="Word 1"><input data-w="1" maxlength="16" aria-label="Word 2"><input data-w="2" maxlength="16" aria-label="Word 3">
+          </div>
+          <label>A line for the back cover <input data-f="quote" maxlength="120"></label>
+        </details>
+
+        <details>
+          <summary>Goals</summary>
+          <p class="hint">Up to 6. They go on your "My year" page. They're never shared to the gallery.</p>
+          <div id="goals"></div>
+          <button type="button" class="link" id="add-goal">Add a goal</button>
+        </details>
+
+        <details>
+          <summary>Habits</summary>
+          <p class="hint">Up to 10. Each month gets a habit grid with these.</p>
+          <ul class="tags" id="habits"></ul>
+          <form class="row" id="add-habit"><input maxlength="22" placeholder="Read 20 pages" aria-label="New habit"><button class="go small" type="submit">Add</button></form>
+        </details>
+
+        <details>
+          <summary>Trackers</summary>
+          <p class="hint">Up to 8 pages near the front.</p>
+          <div id="trackers"></div>
+        </details>
+
+        <details>
+          <summary>Stickers</summary>
+          <p class="hint">Add pictures you love, like a Pinterest find, a doodle or your pet, and they become stickers on their own page at the start of your planner. For a busy photo, drag a box around the part you want and the AI cuts it out. Each gets a white sticker edge. Your pictures stay in this browser; they're never shared or saved on the server.</p>
+          <label class="drop small-drop" for="s-files">
+            <span>Choose pictures (up to 12)</span>
+            <input type="file" id="s-files" accept="image/jpeg,image/png,image/webp" multiple>
+          </label>
+          <div class="cropper" id="cropper" hidden>
+            <p class="hint" id="crop-count"></p>
+            <p><b>Drag a box around the part you want.</b> Or leave it to use the whole picture.</p>
+            <div class="crop-wrap"><canvas id="crop-canvas" aria-label="Your picture. Drag to choose the part to keep."></canvas></div>
+            <input id="crop-hint" maxlength="120" placeholder="What is it? (optional) e.g. the 'but first coffee' sticker">
+            <div class="row">
+              <button type="button" class="go" id="crop-ai">Cut it out with AI</button>
+              <button type="button" class="go ghost" id="crop-plain">Use it as it is</button>
+              <button type="button" class="link" id="crop-skip">Skip</button>
+            </div>
+            <p class="status" role="status"></p>
+          </div>
+          <ul class="my-stickers" id="my-stickers"></ul>
+          <p class="hint">Use pictures you made or have permission to print.</p>
+        </details>
+
+        <details open>
+          <summary>Make your own pages</summary>
+          <p class="hint">Describe any page and it's designed for you: a meal planner, a strength training split, a plant care schedule, a skincare routine, interview prep. Up to 6.</p>
+          <form id="make-page" class="ask">
+            <textarea id="page-text" rows="3" maxlength="600" placeholder="A monthly spending tracker with my budget at the top, every purchase with a category, and totals for food, rent, fun and gym"></textarea>
+            <button class="go" type="submit">Make this page</button>
+            <p class="status" role="status"></p>
+          </form>
+          <ul class="made" id="made"></ul>
+        </details>
+
+        <details>
+          <summary>Your own questions</summary>
+          <p class="hint">One per line, up to 12. They get their own pages, and you can have them again every month.</p>
+          <textarea id="questions-text" rows="5" placeholder="What am I proud of this month?&#10;Where did my energy go?&#10;What do I want more of?"></textarea>
+        </details>
+
+        <details>
+          <summary>Routines</summary>
+          <p class="hint">One per line. Each gets a checkbox and a week of little circles to tick off.</p>
+          <div class="grid3 routines">
+            <label>Morning <textarea data-routine="morning" rows="5" placeholder="Water first&#10;Stretch"></textarea></label>
+            <label>Evening <textarea data-routine="evening" rows="5" placeholder="Phone away by 10&#10;Read"></textarea></label>
+            <label>Weekly reset <textarea data-routine="weekly" rows="5" placeholder="Laundry&#10;Plan the week"></textarea></label>
+          </div>
+        </details>
+
+        <details>
+          <summary>Pages and order</summary>
+          <p class="hint">Turn pages on or off, and move them up or down.</p>
+          <ol class="order" id="order"></ol>
+        </details>
+
+        <details>
+          <summary>Monthly reflection prompts</summary>
+          <label>Month <select id="prompt-month"></select></label>
+          <div id="prompts"></div>
+        </details>
+      </div>
+    </section>
+
+    <aside class="desk" aria-label="Preview and download">
+      <div class="sheet-wrap">
+        <span class="tape tape-l" aria-hidden="true"></span>
+        <span class="tape tape-r" aria-hidden="true"></span>
+        <div class="sheet" id="sheet">
+          <canvas id="page" aria-label="Preview of your planner"></canvas>
+          <p class="loading" id="loading">Drawing your pages…</p>
+        </div>
+      </div>
+      <div class="flip">
+        <button type="button" id="prev" aria-label="Previous page">‹</button>
+        <span id="pageno" aria-live="polite">1</span>
+        <button type="button" id="next" aria-label="Next page">›</button>
+      </div>
+      <p class="scribble small center" id="pagecount">One page of each kind.</p>
+
+      <div class="get">
+        <section>
+          <h2>Print at home</h2>
+          <div class="row">
+            <select id="print-size" aria-label="Paper size"><option value="letter">US Letter</option><option value="a4">A4</option><option value="a5">A5</option></select>
+            <label class="check"><input type="checkbox" id="ink"> White paper (saves ink)</label>
+          </div>
+          <div class="row">
+            <button class="go" data-dl="print">Download print PDF</button>
+            <button class="go ghost" data-dl="stickers">Sticker sheets only</button>
+          </div>
+          <p class="hint">Print the sticker sheets on sticker paper and cut them out.</p>
+        </section>
+        <section>
+          <h2>On your iPad</h2>
+          <p class="hint">Tappable month tabs. Open it in GoodNotes or Notability and write with your Pencil.</p>
+          <button class="go" data-dl="ipad">Download iPad planner</button>
+        </section>
+        <section>
+          <h2>As a printed book</h2>
+          <div class="row">
+            <select id="service" aria-label="Print service"><option value="lulu">Lulu (spiral bound)</option><option value="kdp">Amazon KDP (paperback)</option></select>
+            <select id="book-size" aria-label="Book size"><option value="6x9">6 × 9 in</option><option value="8.5x11">8.5 × 11 in</option></select>
+          </div>
+          <figure class="cover-proof">
+            <canvas id="cover-canvas" aria-label="Your book's cover: back, spine and front"></canvas>
+            <figcaption class="hint" id="cover-note">Your cover, made from your design: back on the left, front on the right.</figcaption>
+          </figure>
+          <p class="cost" id="cost"></p>
+          <div class="row">
+            <button class="go" data-dl="book">Download inside pages</button>
+            <button class="go ghost" data-dl="cover">Download cover</button>
+          </div>
+          <ol class="steps" id="steps"></ol>
+        </section>
+        <section>
+          <h2>Share it</h2>
+          <div class="row">
+            <button class="go ghost" id="copy-link">Copy link to this design</button>
+          </div>
+          <form id="share" class="share">
+            <p class="hint">Add your design to "Made by others" so people can start from it. Only the look, words and trackers are shared, never your name or goals.</p>
+            <input id="s-by" maxlength="24" placeholder="Signed as (optional)" aria-label="Signed as">
+            <input id="s-vibe" maxlength="90" placeholder="What it's for: a calm year of running and reading" aria-label="What it's for">
+            <button class="go ghost" type="submit">Share to the gallery</button>
+            <p class="status" role="status"></p>
+          </form>
+        </section>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    <p>Planners are made on the server from your choices and never stored, unless you share one to the gallery. Built on Replit with Gemini. <a href="https://github.com/HarshikaSantoshi/pencil-it-in">Code on GitHub</a></p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
